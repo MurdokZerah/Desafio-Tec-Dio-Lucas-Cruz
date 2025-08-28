@@ -1,0 +1,44 @@
+version: "3.9"
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      SA_PASSWORD: Pass@word1!
+      ACCEPT_EULA: "Y"
+    ports: ["1433:1433"]
+  rabbit:
+    image: rabbitmq:3-management
+    ports: ["5672:5672","15672:15672"]
+  gateway:
+    build: ./src/Gateway
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Jwt__Issuer: demo-issuer
+      Jwt__Key: super-secret-key-change
+    ports: ["8080:8080"]
+    depends_on: [inventory, sales, auth]
+  auth:
+    build: ./src/AuthService
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      Jwt__Issuer: demo-issuer
+      Jwt__Key: super-secret-key-change
+  inventory:
+    build: ./src/InventoryService
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Db: Server=sqlserver;Database=InventoryDb;User=sa;Password=Pass@word1!;TrustServerCertificate=True
+      Rabbit__Connection: amqp://guest:guest@rabbit:5672/
+      Jwt__Issuer: demo-issuer
+      Jwt__Key: super-secret-key-change
+    depends_on: [sqlserver, rabbit]
+  sales:
+    build: ./src/SalesService
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__Db: Server=sqlserver;Database=SalesDb;User=sa;Password=Pass@word1!;TrustServerCertificate=True
+      Rabbit__Connection: amqp://guest:guest@rabbit:5672/
+      Services__Inventory: http://inventory:8080
+      Jwt__Issuer: demo-issuer
+      Jwt__Key: super-secret-key-change
+    depends_on: [sqlserver, rabbit, inventory]
