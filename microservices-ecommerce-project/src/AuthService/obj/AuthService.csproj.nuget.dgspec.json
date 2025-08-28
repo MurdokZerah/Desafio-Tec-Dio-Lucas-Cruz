@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Desenvolvedor\\Downloads\\microservices-ecommerce-async-saga-swagger\\src\\AuthService\\AuthService.csproj": {}
+    "C:\\Users\\Desenvolvedor\\Documents\\GitHub\\Desafio-Tec-Dio-Lucas-Cruz\\microservices-ecommerce-project\\src\\AuthService\\AuthService.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Desenvolvedor\\Downloads\\microservices-ecommerce-async-saga-swagger\\src\\AuthService\\AuthService.csproj": {
+    "C:\\Users\\Desenvolvedor\\Documents\\GitHub\\Desafio-Tec-Dio-Lucas-Cruz\\microservices-ecommerce-project\\src\\AuthService\\AuthService.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Desenvolvedor\\Downloads\\microservices-ecommerce-async-saga-swagger\\src\\AuthService\\AuthService.csproj",
+        "projectUniqueName": "C:\\Users\\Desenvolvedor\\Documents\\GitHub\\Desafio-Tec-Dio-Lucas-Cruz\\microservices-ecommerce-project\\src\\AuthService\\AuthService.csproj",
         "projectName": "AuthService",
-        "projectPath": "C:\\Users\\Desenvolvedor\\Downloads\\microservices-ecommerce-async-saga-swagger\\src\\AuthService\\AuthService.csproj",
+        "projectPath": "C:\\Users\\Desenvolvedor\\Documents\\GitHub\\Desafio-Tec-Dio-Lucas-Cruz\\microservices-ecommerce-project\\src\\AuthService\\AuthService.csproj",
         "packagesPath": "C:\\Users\\Desenvolvedor\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Desenvolvedor\\Downloads\\microservices-ecommerce-async-saga-swagger\\src\\AuthService\\obj\\",
+        "outputPath": "C:\\Users\\Desenvolvedor\\Documents\\GitHub\\Desafio-Tec-Dio-Lucas-Cruz\\microservices-ecommerce-project\\src\\AuthService\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\Desenvolvedor\\AppData\\Roaming\\NuGet\\NuGet.Config"
